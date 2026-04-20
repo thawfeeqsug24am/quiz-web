@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz App</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Quiz Platform</h1>
+
+<div id="auth">
+<input id="email" placeholder="Email">
+<input id="password" type="password" placeholder="Password">
+<button onclick="signup()">Sign Up</button>
+<button onclick="login()">Login</button>
+</div>
+
+<div id="dashboard" class="hidden">
+<button onclick="showCreate()">Create Quiz</button>
+<button onclick="loadQuizzes()">Take Quiz</button>
+<button onclick="logout()">Logout</button>
+<div id="leaderboard"></div>
+</div>
+
+<div id="create" class="hidden">
+<input id="title" placeholder="Quiz Title">
+<div id="qbox"></div>
+<button onclick="addQ()">Add Question</button>
+<button onclick="save()">Save Quiz</button>
+</div>
+
+<div id="list"></div>
+
+<div id="quiz" class="hidden">
+<div id="qarea"></div>
+<p id="timer"></p>
+<button onclick="next()">Next</button>
+</div>
+
+<div id="result" class="hidden">
+<h2 id="finalScore"></h2>
+<div id="review"></div>
+</div>
+
+</div>
+
+<script src="firebase.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
